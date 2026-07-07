@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Navigata1/agif-spec/schemas/signal.schema.json",
+  "title": "AGIF Signal",
+  "description": "A typed, scored, provenance-linked unit of machine-consumable intelligence. AGIF v0.1.",
+  "type": "object",
+  "required": ["agif", "id", "type", "domain", "entity", "value", "confidence", "ts"],
+  "additionalProperties": false,
+  "properties": {
+    "agif": { "const": "0.1", "description": "Spec version. Always present, always first." },
+    "id": {
+      "type": "string",
+      "pattern": "^sig_[a-z0-9]{6,32}$",
+      "description": "Globally unique, sortable identifier."
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "price_move", "news_event", "sentiment_shift", "filing_posted",
+        "anomaly_detected", "supply_disruption", "job_posting", "mention_spike",
+        "repo_release", "protocol_update", "market_signal", "policy_change",
+        "security_advisory", "ecosystem_event"
+      ],
+      "description": "One of 14 typed classes. Closed enum — new classes require a version bump."
+    },
+    "domain": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,40}$",
+      "description": "Routing namespace, e.g. finance, competitive, agent_ecosystem."
+    },
+    "entity": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Named subject, normalized."
+    },
+    "value": {
+      "type": "object",
+      "description": "Payload, typed BY signal class. See spec/agif-v0.1.md §4 for per-class shapes."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "0–1, scored upstream. Routers enforce intent_profile.min_confidence against this."
+    },
+    "ts": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Event time, epoch milliseconds."
+    },
+    "source": {
+      "type": "string",
+      "description": "Origin descriptor, e.g. repo:org/name, curated:desk_id, exchange:nasdaq_itch."
+    },
+    "source_url": {
+      "type": "string",
+      "description": "Optional citation URL for the underlying event."
+    },
+    "provenance": {
+      "description": "Inline provenance object or a prv_ pointer into a provenance store.",
+      "oneOf": [
+        { "type": "string", "pattern": "^prv_[a-z0-9]{6,64}$" },
+        { "$ref": "https://github.com/Navigata1/agif-spec/schemas/provenance.schema.json" }
+      ]
+    },
+    "payload_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 hex over the canonical JSON of this signal minus provenance fields. Verify before acting."
+    }
+  }
+}

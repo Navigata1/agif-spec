@@ -1,0 +1,7 @@
+{
+  "agif": "0.1",
+  "id": "prv_baddead",
+  "source": "curated:idc_research",
+  "chain": [ { "op": "ingest", "sha256": "not-a-hash" } ],
+  "payload_sha256": "also-not-a-hash"
+}

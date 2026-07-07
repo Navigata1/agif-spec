@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Navigata1/agif-spec/schemas/intent_profile.schema.json",
+  "title": "AGIF Intent Profile",
+  "description": "The contract an agent declares to a router: what it wants, and the floor below which nothing should reach it. AGIF v0.1.",
+  "type": "object",
+  "required": ["agif", "agent_id", "domains", "signal_types", "min_confidence"],
+  "additionalProperties": false,
+  "properties": {
+    "agif": { "const": "0.1" },
+    "agent_id": {
+      "type": "string",
+      "pattern": "^agent_[a-zA-Z0-9_-]{2,64}$",
+      "description": "Stable identifier for the consuming agent."
+    },
+    "domains": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{1,40}$" },
+      "uniqueItems": true,
+      "description": "Subscribe by namespace. Empty array = all domains."
+    },
+    "signal_types": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "price_move", "news_event", "sentiment_shift", "filing_posted",
+          "anomaly_detected", "supply_disruption", "job_posting", "mention_spike",
+          "repo_release", "protocol_update", "market_signal", "policy_change",
+          "security_advisory", "ecosystem_event"
+        ]
+      },
+      "uniqueItems": true,
+      "description": "Empty array = all types."
+    },
+    "entities": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 120 },
+      "uniqueItems": true,
+      "description": "Watchlist. Empty array = all entities."
+    },
+    "min_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Router-enforced floor. The profile is a contract, not a query."
+    },
+    "delivery": {
+      "type": "string",
+      "enum": ["at_least_once", "at_most_once", "exactly_once"],
+      "default": "at_least_once"
+    }
+  }
+}

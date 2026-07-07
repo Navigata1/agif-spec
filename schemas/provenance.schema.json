@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Navigata1/agif-spec/schemas/provenance.schema.json",
+  "title": "AGIF Provenance",
+  "description": "A hash chain from ingestion to delivery. A signal without a valid chain is discarded by policy — trust is computed, not assumed. AGIF v0.1.",
+  "type": "object",
+  "required": ["agif", "id", "source", "chain", "payload_sha256"],
+  "additionalProperties": false,
+  "properties": {
+    "agif": { "const": "0.1" },
+    "id": {
+      "type": "string",
+      "pattern": "^prv_[a-z0-9]{6,64}$"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Where the signal entered the world, e.g. exchange:nasdaq_itch, repo:org/name, curated:desk_id."
+    },
+    "chain": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Every transform, hashed, in order. Canonical v0.1 chain is ingest → normalize → score.",
+      "items": {
+        "type": "object",
+        "required": ["op", "sha256"],
+        "additionalProperties": false,
+        "properties": {
+          "op": { "type": "string", "enum": ["ingest", "normalize", "enrich", "score", "sign"] },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "model": { "type": "string", "description": "Optional: model/version that performed the op." },
+          "ts": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "payload_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 hex over the canonical JSON of the delivered payload. Recompute and compare before acting."
+    }
+  }
+}

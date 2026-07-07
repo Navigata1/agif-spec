@@ -1,0 +1,10 @@
+{
+  "agif": "0.1",
+  "id": "sig_deadbee2",
+  "type": "price_move",
+  "domain": "finance",
+  "entity": "NVDA",
+  "value": { "note": "price moved a lot trust me" },
+  "confidence": 0.91,
+  "ts": 1781171526904
+}

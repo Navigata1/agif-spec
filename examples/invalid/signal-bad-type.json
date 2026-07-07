@@ -1,0 +1,10 @@
+{
+  "agif": "0.1",
+  "id": "sig_deadbeef",
+  "type": "vibe_check",
+  "domain": "finance",
+  "entity": "NVDA",
+  "value": { "pct": -4.2, "window_s": 300 },
+  "confidence": 0.91,
+  "ts": 1781171526904
+}

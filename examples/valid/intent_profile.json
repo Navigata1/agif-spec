@@ -1,0 +1,9 @@
+{
+  "agif": "0.1",
+  "agent_id": "agent_prod_7a3f",
+  "domains": ["finance", "competitive"],
+  "signal_types": ["price_move", "news_event", "sentiment_shift"],
+  "entities": ["NVDA", "TSLA"],
+  "min_confidence": 0.7,
+  "delivery": "at_least_once"
+}

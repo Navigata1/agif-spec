@@ -1,0 +1,11 @@
+{
+  "agif": "0.1",
+  "id": "prv_750f2a6b",
+  "source": "curated:idc_research",
+  "chain": [
+    { "op": "ingest", "sha256": "2efbf57e52d21c62f937a0d964e729a48dc8b5c2e206db7dd7da10e35842dc69" },
+    { "op": "normalize", "sha256": "7353ebe475ad5ff9afc357ade0ec53db21004c5dec229f81d6cf33c80b996e69" },
+    { "op": "score", "sha256": "313dfe7bb09ac78f94930d3f58dc2dffb17883adc00a81dcee0232cf6426d32a" }
+  ],
+  "payload_sha256": "750f2a6b76d2e48a8a8b97273ab1709fbc75d49a84675f402e23060995a70ec0"
+}

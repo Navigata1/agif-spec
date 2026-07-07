@@ -1,0 +1,14 @@
+{
+  "agif": "0.1",
+  "id": "sig_1af5b543",
+  "type": "protocol_update",
+  "domain": "agent_ecosystem",
+  "entity": "x402",
+  "value": { "event": "x402 open payment protocol launched by Coinbase — HTTP 402 flows for machine-to-machine payments", "date": "2025-05-06" },
+  "confidence": 0.98,
+  "ts": 1746489600000,
+  "source": "curated:idc_research",
+  "source_url": "https://www.coinbase.com/developer-platform/discover/launches/x402",
+  "provenance": "prv_750f2a6b",
+  "payload_sha256": "750f2a6b76d2e48a8a8b97273ab1709fbc75d49a84675f402e23060995a70ec0"
+}

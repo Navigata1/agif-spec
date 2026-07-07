@@ -1,0 +1,7 @@
+{
+  "agif": "0.1",
+  "agent_id": "agent_prod_7a3f",
+  "domains": ["finance"],
+  "signal_types": ["price_move"],
+  "min_confidence": 1.7
+}
